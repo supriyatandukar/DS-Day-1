@@ -177,6 +177,30 @@ sec = rem_sec % 60
 print(f"The time is {hours} hrs, {mins} mins and {sec} secs.")
 
 
+# Project Based Advanced Variable Questions
+# Smart Electricity Billing System
+customer_name = input("Enter your name: ")
+units = int(input("Enter your units: "))
+remain_unit1 = units
+remain_unit2 = 100 - remain_unit1
+remain_unit3 = remain_unit2 - 200
+
+# 100 - 5, 200 - 7, above 10
+# 500 units
+# 100 of 500 * 5 = 500
+# 100 of 500 * 7 = 700 (700+500=1200)
+# 300 of 500 * 10 = 3000 (4200)
+# 500-100 = 400
+
+if units <= 100:
+    bill = units * 5
+elif units >= 200:
+    bill = (remain_unit2 * 7) + (remain_unit1)
+else: 
+    bill = (remain_unit2 * 7) + (remain_unit1) + (remain_unit3 * 10)
+
+print(bill)
+
 
 
 
