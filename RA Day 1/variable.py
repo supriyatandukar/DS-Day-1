@@ -181,9 +181,6 @@ print(f"The time is {hours} hrs, {mins} mins and {sec} secs.")
 # Smart Electricity Billing System
 customer_name = input("Enter your name: ")
 units = int(input("Enter your units: "))
-remain_unit1 = units
-remain_unit2 = 100 - remain_unit1
-remain_unit3 = remain_unit2 - 200
 
 # 100 - 5, 200 - 7, above 10
 # 500 units
@@ -192,14 +189,21 @@ remain_unit3 = remain_unit2 - 200
 # 300 of 500 * 10 = 3000 (4200)
 # 500-100 = 400
 
+remain_unit1 = units - 100
+remain_unit2 = remain_unit1 - 100
 if units <= 100:
     bill = units * 5
-elif units >= 200:
-    bill = (remain_unit2 * 7) + (remain_unit1)
-else: 
-    bill = (remain_unit2 * 7) + (remain_unit1) + (remain_unit3 * 10)
+elif units >= 100:
+    bill1 = 100 * 5
+    bill = (remain_unit1 * 7) + bill1
+    if remain_unit1 <= 100:
+        bill = remain_unit1 * 7 + bill1
+    elif remain_unit1 >= 100:
+        bill2 = 100 * 7 
+        bill = (remain_unit2 * 10) + bill2 + bill1
 
-print(bill)
+print(f"Name: {customer_name}")
+print(f"Bill: {bill}")
 
 
 
