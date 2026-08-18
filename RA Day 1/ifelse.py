@@ -60,7 +60,7 @@ if is_international == "n":
     else:
         print("Bag too heavy!")
 
-elif is_international == "yes":
+elif is_international == "y":
     if bag_weight > 20:
         print("Bag rejected.")
     else:
@@ -73,6 +73,43 @@ print(f"Bag weight: {bag_weight}")
 print(f"International: {is_international}")
 
 
+# Mini Game Character Creator
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+character_type = input("Select your character type (warrior, mage, archer): ").lower()
+weapon = input("Select your weapon (sword, staff, bow): ").lower()
+has_magic = input("Does your character have magic? (y/n)").lower()
+
+if character_type == "warrior":
+    print("Good one, warrior!")
+    if weapon == "sword":
+        print("Strong warrior!")
+    else:
+        print("Good choice. But a warrior should probably use a sword!")
+
+elif character_type == "mage":
+    if weapon == "staff":
+        if has_magic == 'y':
+            print("Powerful mage!")
+        elif has_magic == "n":
+            print("You have the staff, but no magic!")
+        else:
+            print("Please enter y or n.")
+    else:
+        print("Mages need a staff.")
+
+elif character_type == "archer":
+    if weapon == "bow":
+        print("Deadly archer!")
+    else:
+        print("Could be better, an archer needs a bow!")
+
+if age < 18:
+    print("You are still a young adventurer. Be cautious and good luck!")
+else:
+    print("You are probably an experienced ones, even if you're not, that's fine. Good luck!")
+
+    
 
 
 
